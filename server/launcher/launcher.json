@@ -1,0 +1,11 @@
+{
+  "extfiles": [
+    {
+      "path": "LauncherCopaings.jar",
+      "downloadURL": "https://minecraft.latavernedescomplotistes.fr/launcher/LauncherCopaings.jar",
+      "sha1": "A_REMPLACER_PAR_LE_SHA1_DU_JAR",
+      "size": 0,
+      "update": true
+    }
+  ]
+}

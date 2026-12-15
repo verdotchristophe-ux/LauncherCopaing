@@ -24,15 +24,39 @@ public class Main {
     private static Path path = gameInfos.getGameDir();
     public static File crashFile = new File(String.valueOf(path), "crashes");
     public static File launcherFile = new File(String.valueOf(path), "launchers");
+    // Doit correspondre au "path" déclaré dans launcher.json sur le site
+    public static File launcherJar = new File(launcherFile, "LauncherCopaings.jar");
     private static CrashReporter reporter = new CrashReporter(String.valueOf(crashFile), path);
 
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
         crashFile.mkdirs();
         launcherFile.mkdirs();
 
-        showSplashScreen();
-        doUpdate();
-        launchLauncher();
+        // L'écran de démarrage est décoratif : son échec ne doit pas bloquer le lancement
+        try {
+            showSplashScreen();
+        } catch (Exception e) {
+            System.err.println("⚠️ Impossible d'afficher l'écran de démarrage : " + e);
+        }
+
+        try {
+            doUpdate();
+        } catch (Exception e) {
+            if (!launcherJar.exists()) {
+                // Aucune version locale : on ne peut rien lancer
+                reporter.catchError(e, "Impossible de télécharger le launcher.\nVérifiez votre connexion internet ou réessayez plus tard.");
+                return;
+            }
+            // Site injoignable ou launcher.json invalide : on lance la version déjà installée
+            System.err.println("⚠️ Mise à jour du launcher impossible, lancement de la version installée : " + e);
+            e.printStackTrace();
+        }
+
+        try {
+            launchLauncher();
+        } catch (Exception e) {
+            reporter.catchError(e, "Impossible de démarrer le launcher.");
+        }
     }
 
 
@@ -42,7 +66,7 @@ public class Main {
     }
 
     public static void doUpdate() throws Exception {
-        FlowUpdater flowUpdater = new FlowUpdater.FlowUpdaterBuilder().withExternalFiles(ExternalFile.getExternalFilesFromJson("http://lescopaings.servegame.com/launcher/launcher.json")).build();
+        FlowUpdater flowUpdater = new FlowUpdater.FlowUpdaterBuilder().withExternalFiles(ExternalFile.getExternalFilesFromJson("https://minecraft.latavernedescomplotistes.fr/launcher/launcher.json")).build();
         flowUpdater.update(Paths.get(path + "/launchers"));
     }
 
@@ -50,7 +74,7 @@ public class Main {
         ClasspathConstructor constructor = new ClasspathConstructor();
 
         FileList fileList = new FileList();
-        fileList.add(new File(launcherFile, "LauncherCopaings.jar").toPath());
+        fileList.add(launcherJar.toPath());
         constructor.add(fileList);
 
         ExternalLaunchProfile profile = new ExternalLaunchProfile("fr.chris.LauncherCopain.Frame", constructor.make());

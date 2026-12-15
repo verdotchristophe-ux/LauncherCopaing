@@ -32,7 +32,7 @@ public class Launcher {
     private static AuthInfos authInfos;
 
     public static void auth(String username, String password) throws AuthException {
-        AuthClient authenticator = new AuthClient("http://lescopaings.servegame.com");
+        AuthClient authenticator = new AuthClient("https://minecraft.latavernedescomplotistes.fr");
 
         // Récupère le résultat du login
         AuthResult<User> result = authenticator.login(username, password, User.class);
@@ -65,7 +65,7 @@ public class Launcher {
         VanillaVersion vanillaVersion = new VanillaVersion.VanillaVersionBuilder().withName("1.20.1").build();
         UpdaterOptions options = new UpdaterOptions.UpdaterOptionsBuilder().build();
 
-        ForgeVersion version = new fr.flowarg.flowupdater.versions.forge.ForgeVersionBuilder().withForgeVersion("1.20.1-47.4.6").withMods("http://lescopaings.servegame.com/mods/mods.php").withFileDeleter(new ModFileDeleter()).build();
+        ForgeVersion version = new fr.flowarg.flowupdater.versions.forge.ForgeVersionBuilder().withForgeVersion("1.20.1-47.4.6").withMods("https://minecraft.latavernedescomplotistes.fr/mods/mods.php").withFileDeleter(new ModFileDeleter()).build();
 
         FlowUpdater updater = new FlowUpdater.FlowUpdaterBuilder().withVanillaVersion(vanillaVersion).withUpdaterOptions(options).withModLoaderVersion(version).build();
         updater.update(path);

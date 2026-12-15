@@ -52,18 +52,28 @@
             <artifactId>javafx-web</artifactId>
             <version>19</version>
         </dependency>
+        <!-- jcenter (bintray) a fermé : java-discord-rpc et ses natives (discord-rpc-release) sont servis par JitPack -->
         <dependency>
-            <groupId>club.minnced</groupId>
+            <groupId>com.github.MinnDevelopment</groupId>
             <artifactId>java-discord-rpc</artifactId>
-            <version>2.0.1</version>
+            <version>v2.0.1</version>
+        </dependency>
+        <!-- Swinger n'est publié nulle part : jar reconstitué, servi par le dépôt local libs/ -->
+        <dependency>
+            <groupId>fr.theshark34.swinger</groupId>
+            <artifactId>swinger</artifactId>
+            <version>1.0.0-BETA</version>
         </dependency>
     </dependencies>
 
     <repositories>
         <repository>
-            <id>jcenter</id>
-            <url>https://jcenter.bintray.com</url>
-            <name>jcenter-binary</name>
+            <id>libs-locales</id>
+            <url>file://${project.basedir}/libs</url>
+        </repository>
+        <repository>
+            <id>jitpack</id>
+            <url>https://jitpack.io</url>
         </repository>
         <repository>
             <id>litarvan</id>
